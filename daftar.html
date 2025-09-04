@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Berita - Lembaga Pelatihan Kerja</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+    
+    body{
+      background:#f9f9f9;
+      color:#333;
+      opacity:0;
+      transition:opacity 0.25s ease-in-out; /* dipercepat */
+    }
+    body.fade-in{opacity:1;}
+
+    nav{background:#2563eb;color:#fff;display:flex;justify-content:space-between;
+        padding:15px 40px;align-items:center;}
+    nav h1{font-size:20px;}
+    nav ul{list-style:none;display:flex;gap:20px;}
+    nav ul li a{color:#fff;text-decoration:none;font-weight:bold;}
+    nav ul li a:hover{text-decoration:underline;}
+
+    header{padding:40px;text-align:center;background:#4f46e5;color:#fff;}
+    header h2{font-size:32px;margin-bottom:10px;}
+    header p{font-size:16px;}
+
+    section{padding:40px;max-width:1000px;margin:auto;}
+    .berita-list{display:flex;flex-direction:column;gap:20px;}
+    .card{background:#fff;padding:20px;border-radius:12px;
+          box-shadow:0 4px 8px rgba(0,0,0,0.1);}
+    .card h3{margin-bottom:10px;color:#2563eb;}
+    .card p{font-size:15px;margin-bottom:15px;color:#555;line-height:1.5;}
+    .card button{background:#2563eb;color:#fff;border:none;
+        padding:10px 18px;border-radius:8px;cursor:pointer;font-weight:bold;}
+    .card button:hover{background:#1e40af;}
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <h1>Lembaga Pelatihan</h1>
+    <ul>
+      <li><a href="index.html">Beranda</a></li>
+      <li><a href="pelatihan.html">Pelatihan</a></li>
+      <li><a href="berita.html">Berita</a></li>
+      <li><a href="daftar.html">Daftar</a></li>
+    </ul>
+  </nav>
+
+  <!-- Header Berita -->
+  <header>
+    <h2>Berita & Informasi</h2>
+    <p>Update terbaru dari kegiatan dan program Lembaga Pelatihan</p>
+  </header>
+
+  <!-- Daftar Berita -->
+  <section>
+    <div class="berita-list">
+      <div class="card">
+        <h3>Workshop Digital Marketing</h3>
+        <p>Kami baru saja menyelesaikan pelatihan intensif mengenai strategi digital marketing.
+           Peserta belajar cara mengelola iklan, SEO, dan media sosial secara profesional.</p>
+        <button>Baca Selengkapnya</button>
+      </div>
+      <div class="card">
+        <h3>Kerja Sama dengan Perusahaan XYZ</h3>
+        <p>Lembaga Pelatihan menjalin kolaborasi dengan PT XYZ untuk memperluas kesempatan kerja
+           bagi para lulusan. Program ini membuka peluang magang dan perekrutan langsung.</p>
+        <button>Baca Selengkapnya</button>
+      </div>
+      <div class="card">
+        <h3>Beasiswa Pelatihan 2025</h3>
+        <p>Kami membuka program beasiswa pelatihan gratis untuk 50 peserta terpilih. 
+           Program ini bertujuan meningkatkan keterampilan masyarakat secara inklusif.</p>
+        <button>Baca Selengkapnya</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Script animasi perpindahan -->
+  <script>
+    // Tambahkan efek fade-in saat halaman selesai dimuat
+    document.addEventListener("DOMContentLoaded", () => {
+      document.body.classList.add("fade-in");
+    });
+
+    // Tambahkan animasi fade-out saat pindah halaman
+    document.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", function(e) {
+        const href = this.getAttribute("href");
+        if (href && !href.startsWith("#")) {
+          e.preventDefault();
+          document.body.style.opacity = "0";
+          setTimeout(() => {
+            window.location.href = href;
+          }, 250); // disamakan dengan CSS transition
+        }
+      });
+    });
+  </script>
+</body>
+</html>

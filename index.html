@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lembaga Pelatihan Kerja</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+    body{
+      background:#f9f9f9;
+      color:#333;
+      opacity:0;
+      transform: translateY(20px);
+      transition: opacity 0.25s cubic-bezier(0.4,0,0.2,1),
+                  transform 0.25s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    body.fade-in {
+      opacity:1;
+      transform: translateY(0);
+    }
+
+    body.fade-out {
+      opacity:0;
+      transform: translateY(20px);
+    }
+
+    nav{background:#2563eb;color:#fff;display:flex;justify-content:space-between;
+        padding:15px 40px;align-items:center;}
+    nav h1{font-size:20px;}
+    nav ul{list-style:none;display:flex;gap:20px;}
+    nav ul li a{color:#fff;text-decoration:none;font-weight:bold;cursor:pointer;}
+    nav ul li a:hover{text-decoration:underline;}
+    header{height:90vh;display:flex;flex-direction:column;
+        justify-content:center;align-items:center;text-align:center;
+        background:linear-gradient(to right,#2563eb,#4f46e5);color:#fff;padding:20px;}
+    header h2{font-size:40px;margin-bottom:10px;}
+    header p{font-size:18px;margin-bottom:20px;}
+    header button{background:#fff;color:#2563eb;border:none;
+        padding:12px 24px;border-radius:25px;font-weight:bold;cursor:pointer;}
+    header button:hover{background:#f3f3f3;}
+
+    section.berita{padding:50px 40px;max-width:1000px;margin:auto;}
+    section.berita h2{text-align:center;font-size:28px;margin-bottom:30px;color:#2563eb;}
+    .berita-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+    .card{background:#fff;padding:20px;border-radius:12px;box-shadow:0 4px 8px rgba(0,0,0,0.1);}
+    .card h3{margin-bottom:10px;font-size:20px;}
+    .card p{font-size:14px;margin-bottom:15px;color:#555;}
+    .card button{background:#2563eb;color:#fff;border:none;
+        padding:10px 18px;border-radius:8px;cursor:pointer;font-weight:bold;}
+    .card button:hover{background:#1e40af;}
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <h1>Lembaga Pelatihan</h1>
+    <ul>
+      <li><a href="index.html">Beranda</a></li>
+      <li><a href="pelatihan.html">Pelatihan</a></li>
+      <li><a href="berita.html">Berita</a></li>
+      <li><a href="daftar.html">Daftar</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <header>
+    <h2>Tingkatkan Karirmu Bersama Kami</h2>
+    <p>Pelatihan kerja profesional untuk masa depan yang lebih baik</p>
+    <button onclick="goTo('pelatihan.html')">Lihat Program</button>
+  </header>
+
+  <!-- Berita Section -->
+  <section class="berita">
+    <h2>Berita Terbaru</h2>
+    <div class="berita-container">
+      <div class="card">
+        <h3>Workshop Digital Marketing</h3>
+        <p>Pelatihan terbaru kami untuk membekali peserta dengan keterampilan pemasaran online.</p>
+        <button onclick="goTo('berita.html')">Baca Selengkapnya</button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Saat halaman selesai dimuat → aktifkan fade-in
+    window.onload = () => {
+      document.body.classList.add('fade-in');
+    };
+
+    // Fungsi pindah halaman dengan fade-out
+    function goTo(url) {
+      document.body.classList.remove('fade-in');
+      document.body.classList.add('fade-out');
+      setTimeout(() => {
+        window.location.href = url;
+      }, 250); // disamakan dengan CSS (0.25s)
+    }
+
+    // Terapkan juga ke semua link navbar
+    document.querySelectorAll('nav ul li a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        goTo(this.getAttribute('href'));
+      });
+    });
+  </script>
+</body>
+</html>

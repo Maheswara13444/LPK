@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Pendaftaran</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+    body{background:#f9f9f9;color:#333;}
+    nav{background:#2563eb;color:#fff;display:flex;justify-content:space-between;
+        padding:15px 40px;align-items:center;}
+    nav h1{font-size:20px;}
+    nav ul{list-style:none;display:flex;gap:20px;}
+    nav ul li a{color:#fff;text-decoration:none;font-weight:bold;}
+    nav ul li a:hover{text-decoration:underline;}
+    section{padding:80px 20px;max-width:600px;margin:auto;}
+    h2{text-align:center;margin-bottom:30px;color:#2563eb;}
+    form{background:#fff;padding:30px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.1);}
+    label{display:block;margin-bottom:5px;font-weight:bold;}
+    input,select,textarea{width:100%;padding:10px;margin-bottom:15px;
+        border:1px solid #ccc;border-radius:8px;}
+    button{width:100%;padding:12px;border:none;border-radius:25px;
+        background:#2563eb;color:#fff;font-weight:bold;cursor:pointer;}
+    button:hover{background:#1d4ed8;}
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <h1>Lembaga Pelatihan</h1>
+    <ul>
+      <li><a href="index.html">Beranda</a></li>
+      <li><a href="pelatihan.html">Pelatihan</a></li>
+      <li><a href="daftar.html">Daftar</a></li>
+    </ul>
+  </nav>
+
+  <!-- Form Pendaftaran -->
+  <section>
+    <h2>Formulir Pendaftaran</h2>
+    <form>
+      <label for="nama">Nama Lengkap</label>
+      <input type="text" id="nama" placeholder="Masukkan nama anda" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="Masukkan email anda" required>
+
+      <label for="program">Pilih Program</label>
+      <select id="program" required>
+        <option value="">-- Pilih Program --</option>
+        <option value="Desain Grafis">Desain Grafis</option>
+        <option value="Pemrograman Web">Pemrograman Web</option>
+        <option value="Digital Marketing">Digital Marketing</option>
+      </select>
+
+      <label for="pesan">Pesan</label>
+      <textarea id="pesan" rows="4" placeholder="Tuliskan catatan tambahan"></textarea>
+
+      <button type="submit">Kirim Pendaftaran</button>
+    </form>
+  </section>
+</body>
+</html>
